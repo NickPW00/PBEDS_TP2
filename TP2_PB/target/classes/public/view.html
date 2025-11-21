@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Ver Item</title>
+    <style>
+        body { font-family: Arial; padding: 20px; max-width: 500px; }
+        .box { padding: 10px; border: 1px solid #ccc; background: #f7f7f7; }
+    </style>
+</head>
+<body>
+
+<h1>Item</h1>
+
+<div class="box">
+    <div><strong>ID:</strong> <span id="id"></span></div>
+    <div><strong>Nome:</strong> <span id="nome"></span></div>
+</div>
+
+<p>
+    <a id="editar">Editar</a> |
+    <a href="index.html">Voltar</a>
+</p>
+
+<script>
+    const id = new URLSearchParams(location.search).get("id");
+
+    async function carregar() {
+        try {
+            const r = await fetch("/items/" + id);
+
+            // Se o item não existe
+            if (!r.ok) {
+                alert("Erro: item não encontrado!");
+                window.location.href = "index.html";
+                return;
+            }
+
+            const item = await r.json();
+
+            // preenche campos
+            document.getElementById("id").textContent = item.id;
+            document.getElementById("nome").textContent = item.nome;
+            document.getElementById("editar").href = "edit.html?id=" + item.id;
+
+        } catch (e) {
+            alert("Erro ao carregar item!");
+            window.location.href = "index.html";
+        }
+    }
+
+    carregar();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Item</title>
+    <style>
+        body { font-family: Arial; padding: 20px; max-width: 500px; }
+        input { width: 100%; padding: 8px; margin-top: 5px; }
+        button { margin-top: 15px; padding: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>Editar Item</h1>
+
+Nome:
+<input id="nome">
+
+<button onclick="salvar()">Salvar</button>
+
+<p><a href="index.html">Voltar</a></p>
+
+<script>
+    const id = new URLSearchParams(window.location.search).get("id");
+
+    async function carregar() {
+        try {
+            const r = await fetch("/items/" + id);
+
+            if (!r.ok) {
+                alert("Erro: item não encontrado!");
+                window.location.href = "index.html";
+                return;
+            }
+
+            const item = await r.json();
+            document.getElementById("nome").value = item.nome;
+
+        } catch (e) {
+            alert("Erro ao carregar item!");
+            window.location.href = "index.html";
+        }
+    }
+
+    async function salvar() {
+        const nome = document.getElementById("nome").value.trim();
+
+        if (!nome) {
+            alert("Erro: o nome não pode estar vazio!");
+            return;
+        }
+
+        const r = await fetch("/items/" + id, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nome })
+        });
+
+        if (r.ok) {
+            window.location.href = "index.html";
+        } else {
+            alert("Erro");
+        }
+    }
+
+    carregar();
+</script>
+
+</body>
+</html>

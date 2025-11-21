@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar Item</title>
+    <style>
+        body { font-family: Arial; padding: 20px; max-width: 500px; }
+        input { width: 100%; padding: 8px; margin-top: 5px; }
+        button { margin-top: 15px; padding: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>Criar Item</h1>
+
+Nome:
+<input id="nome" type="text">
+
+<button onclick="criar()">Criar</button>
+
+<p><a href="index.html">Voltar</a></p>
+
+<script>
+    async function criar() {
+        const nome = document.getElementById("nome").value.trim();
+
+        // ➜ Validação: nome não pode ser vazio após trim()
+        if (!nome) {
+            alert("O nome não pode estar vazio.");
+            return;
+        }
+
+        const r = await fetch("/items", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nome })
+        });
+
+        if (r.ok) {
+            window.location.href = "index.html";
+        } else {
+            alert("Erro ao criar item. Código: " + r.status);
+        }
+    }
+</script>
+
+</body>
+</html>
